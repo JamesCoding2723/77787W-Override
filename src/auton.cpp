@@ -2,6 +2,7 @@
 #include "pros/adi.hpp"
 #include <cmath>
 #include <sys/types.h>
+#include "pros/misc.h"
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 #include "robot_config.h"
@@ -61,13 +62,13 @@ void right_goal_loader_far(int _arm_deg, double dis){
     pros::delay(400);
     setintakespd(0);
     setarmtarget(0);
-    pidwallGyro(16, 273, 90, 0.8, 70, 1);
+    pidwallGyro(15.8, 273, 90, 0.85, 70, 1);
     setintakespd(0);
     setarmtarget(0);
     //pros::delay(100);
-    pidTurnAbs(180, 10, 1);
+    pidTurnAbs(178, 10, 1);
     setintakespd(-100);
-    pidGyro(dis, 180, 1, 60, 1, 40, 1);
+    pidGyro(dis, 178.5, 1, 60, 1, 40, 1);
     moveForSec(35, true, 0.09);
     
     setarmtarget(10);
@@ -205,8 +206,11 @@ void right_goal_loader_far(int _arm_deg, double dis){
     pidmove(-48, 1, 5);
 }  */
 
+
+
 void auto_skills_118() 
 {
+    bool override  = false;
     imu.set_heading(180);
     jeminmecht();
     setarmtarget(50);
@@ -214,8 +218,11 @@ void auto_skills_118()
     moveForSec(75, true, 0.35);
     moveForSec(-50, true, 0.2);
     moveForSec(75, true, 0.35);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
     //setintakespd(-50);
-    pidmove(-15, 1, 3, 100, 1,100);
+    pidmove(-12.3, 1, 3, 100, 1,100);
     setintakespd(0);
     pros::delay(100);
     turn(-60);
@@ -234,11 +241,17 @@ void auto_skills_118()
     setintakespd(70);
 
     pidmove(-14, 0.5, 1);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
     armmax = 4500;
     pros::delay(200);
     setintakespd(-100);
     pidTurnAbs(43.5, 1, 0.8);
     pidGyro(23, 43.5, 2, 70, 2.5, 100, 2, 15);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
     moveForSec(25, true, 0.27);
     setarmtarget(40);
     moveForSec(40, true, 0.4);
@@ -255,15 +268,28 @@ void auto_skills_118()
 
     setarmtarget(0);
     moveForSec(35, true, 0.2);
+    setintakespd(70);
     pidmove(-14, 0.5, 1);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     pros::delay(200);
     setintakespd(-100);
     pidTurnAbs(134, 1, 0.8);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
     pidGyro(19, 134, 2, 70, 2, 50, 1, 15);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
     moveForSec(25, true, 0.5);
     setarmtarget(40);
     moveForSec(45, true, 0.46);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
     setarmtarget(239);
     pros::delay(100);
     setintakespd(0);
@@ -271,13 +297,22 @@ void auto_skills_118()
     moveForSec(30, true, 0.2);
     armmax = 2500;
     setarmtarget(0);
-    moveForSec(30, true, 0.2);
-    setintakespd(100);
+    moveForSec(30, true, 0.3);
+    setintakespd(70);
     armmax = 4500;
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     right_goal_loader_close(314);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     right_goal_loader_close(389);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     setintakespd(100);
     pidwallGyro(16, 273, 90, 2, 70, 1);
@@ -289,40 +324,70 @@ void auto_skills_118()
     pidGyro(9, 180, 0.78, 60, 1, 40, 1);
     moveForSec(20, true, 0.4);
     setarmtarget(50);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     pidGyro(-13, 180, 1, 60, 1, 40, 1);
     setarmtarget(103);
     pidGyro(16.5, -28, 1.5, 60, 1, 40, 1);
     moveForSec(40, true, 0.25);
     setintakespd(-100);
-    moveForSec(30, false, 0.11);
+    moveForSec(30, false, 0.08);
+    armmax = 2500;
     setarmtarget(0);
-    pros::delay(200);
-    moveForSec(40, false, 0.1);
+    pros::delay(300);
     setintakespd(100);
+    pros::delay(20);
+    moveForSec(40, false, 0.1);
+    armmax = 4500;
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     right_goal_loader_far(164, 15.3);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     right_goal_loader_far(239, 15.7);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     right_goal_loader_far(310, 16.1);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     //
 
     moverightleft(-50, -60);
     pros::delay(400);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
     setintakespd(0);
     setarmtarget(0);
     pidwallGyro(15.5, 273, 90, 1.1, 70, 1);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
     setintakespd(0);
     setarmtarget(0);
     pros::delay(100);
     pidTurnAbs(180, 10, 1);
     setintakespd(-100);
     pidGyro(15, 180, 1, 60, 1, 40, 1);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
     moveForSec(25, true, 0.35);
     pros::delay(300); //
     setarmtarget(50);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     
     pidGyro(-60, 183.5, 2, 90, 2, 100, 1, 15);
@@ -330,6 +395,9 @@ void auto_skills_118()
     moveForSec(75, true, 0.3);
     moveForSec(50, false, 0.2);
     moveForSec(75, true, 0.3);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     setintakespd(0);
     moveForSec(-30, true, 0.35);
@@ -349,6 +417,9 @@ void auto_skills_118()
     setintakespd(100);
     moveForSec(40, false, 0.1);
     setintakespd(100);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     pidmove(-6, 0.5, 1);
     armmax = 4500;
@@ -361,13 +432,16 @@ void auto_skills_118()
     pros::delay(100);
     pidGyro(9, 313, 1.1, 70, 2, 100, 1, 15);
     moveForSec(35, true, 0.3);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
 
     setarmtarget(250);
     pros::delay(100);
 
     //pidGyro(31, 145, 1.1, 100, 2, 100, 1, 15, 1.6);
     pidTurnAbs(143, 1, 0.75);
-    moveForSec(90, true, 0.8);
+    moveForSec(95, true, 0.8);
     setarmtarget(100);
     moveForSec(40, true, 0.4);
 
@@ -429,14 +503,17 @@ void right_twostack_4pin() //ATTEMPTS A 5 PIN
     pidGyro(17, 325, 1, 100, 2, 25, 1, 100000);
     moveForSec(40, true, 0.25);
     //setintakespd(-100);
-    moveForSec(30, false, 0.11);
+    armmax = 2500;
+    moveForSec(30, false, 0.06);
     setarmtarget(0);
-    pros::delay(200);
-    moveForSec(40, false, 0.1);
+    pros::delay(300);
     setintakespd(100);
+    moveForSec(40, false, 0.1);
+
 
 
     pidGyro(-9, 225, 1.4, 55, 2, 100, 1, 100000, 1, 4.5);
+    armmax = 4500;
     setintakespd(-100);
     pros::delay(200);
     pidmove(6, 1, 1);
@@ -450,7 +527,7 @@ void right_twostack_4pin() //ATTEMPTS A 5 PIN
     setarmtarget(0);
     moveForSec(35, true, 0.2);
 
-    pidGyro(-14, 0, 1.3, 80, 2, 100, 1, 10);
+    pidGyro(-14.5, 0, 1.3, 80, 2, 100, 1, 10);
     pros::delay(200);
     setintakespd(-100);
     pidTurnAbs(-46, 1, 0.8);
@@ -459,9 +536,9 @@ void right_twostack_4pin() //ATTEMPTS A 5 PIN
     moveForSec(35, true, 0.35);
     setintakespd(-20);
     setarmtarget(239);
-    pidGyro(48, 15, 2, 90, 2, 100, 1);
+    pidGyro(48, 18, 2, 90, 2, 100, 1);
     setintakespd(0);
-    moveForSec(30, true, 0.1);
+    moveForSec(40, true, 0.1);
     setarmtarget(0);
     moveForSec(35, true, 0.2);
 

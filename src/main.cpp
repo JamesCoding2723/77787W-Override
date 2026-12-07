@@ -95,13 +95,69 @@ void autonomous()
 
     //auto_skills_108();
 
-    auto_skills_118();
+    //auto_skills_118();
 
     //front_right_5pin();
 
     //right_twostack_4pin();  //Secretly a 5 pin
 
     //auto_skills();
+
+    imu.set_heading(90);
+    jeminmecht();
+    setarmtarget(50);
+    moveForSec(-60, true, 0.19);
+    moveForSec(75, true, 0.35);
+    moveForSec(-50, true, 0.2);
+    moveForSec(75, true, 0.35);
+    if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
+            return;
+    }
+    //setintakespd(-50);
+    pidmove(-12.3, 1, 3, 100, 1,100);
+    setintakespd(0);
+    pros::delay(100);
+    setarmtarget(115);
+    pidTurnAbs(180, 3, 0.7);
+    pidGyro(17, 180, 1, 70, 2, 100, 1, 15);
+    moveForSec(40, true, 0.45);
+    setintakespd(-100);
+    armmax = 2500;
+    setarmtarget(0);
+    moveForSec(30, false, 0.08);
+    pros::delay(300);
+    setintakespd(70);
+
+    pidmove(-6, 0.5, 1);
+    setintakespd(0);
+    
+    pidGyro(13, 133, 1.3, 40, 2, 100, 1, 20, 1);
+    pros::delay(700);
+    setintakespd(-100);
+    //pidGyro(5, 120, 0.3, 40, 1, 100, 1, 100000, 2);
+    moveright(50);
+    pros::delay(1000);
+    stop();
+
+    pidGyro(-17, 133, 2, 40, 2, 100, 1, 30, 1);
+    setarmtarget(164);
+    pidGyro(21, 180, 1.3, 50, 2, 100, 1, 15);
+    setintakespd(0);
+    moveForSec(30, true, 0.3);
+
+    moveForSec(30, false, 0.08);
+    setarmtarget(0);
+    pros::delay(300);
+    setintakespd(70);
+    pros::delay(150);
+
+
+    pidmove(-13, 0.5, 1);
+
+    pidTurnAbs(225, 1, 1);
+
+    pidGyro(20, 225, 2, 60, 2, 100, 1, 1000000, 1, 9);
+   
     
 }
 
@@ -176,33 +232,21 @@ void opcontrol()
         }
         
 
-       /* if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
-            imu.set_heading(180);
-            jeminmecht();
-            moveForSec(-70, true, 0.12);
-            moveForSec(70, true, 0.35);
-            moveForSec(-70, true, 0.2);
-            moveForSec(70, true, 0.35);
-            //setintakespd(-50);
-            pidmove(-15, 1, 3, 100, 1,100);
-            setintakespd(0);
-            pros::delay(200);
-            turn(-60);
-            pros::delay(50);
-            setarmtarget(96);
-            pidTurnAbs(90, 3, 0.7);
-            setintakespd(-100);
-            pidGyro(17, 90, 1, 70, 2, 100, 1, 15);
-            moveForSec(40, true, 0.25);
-            setintakespd(-100);
-            setarmtarget(0);
-            moveForSec(70, true, 0.2);
-            moveForSec(40, false, 0.1);
-            setintakespd(100);
-
-            pidmove(-12, 1, 1);
+       /*if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)) {
+            auto_skills_118();
         }*/
 
+        if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
+             moveForSec(40, true, 0.25);
+            setintakespd(-100);
+            moveForSec(30, false, 0.08);
+            armmax = 2500;
+            setarmtarget(0);
+            pros::delay(300);
+            setintakespd(100);
+            pros::delay(20);
+            moveForSec(40, false, 0.1);
+        }
 
         pros::c::delay(25);
     }
