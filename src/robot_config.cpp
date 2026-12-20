@@ -10,8 +10,10 @@
 // ROBOT CONFIG  //  PID CONFIG
 #pragma region
 
-pros::Motor clawintakem1(-5, pros::E_MOTOR_GEAR_GREEN);
-pros::Motor clawintakem2(6, pros::E_MOTOR_GEAR_GREEN);
+pros::Motor clawintakem1(-5, pros::E_MOTOR_GEAR_GREEN);  //-5
+pros::Motor clawintakem2(6, pros::E_MOTOR_GEAR_GREEN);  //6
+
+
 
 
 pros::ADIDigitalOut jeminmech('A', false);
