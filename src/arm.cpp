@@ -13,7 +13,7 @@ pros::ADIDigitalIn arm_limit('H');       // bottom limit switch
 static const bool  USE_LIMIT_SWITCH = false;   // false if you have no switch
 static const float ARM_MIN = 0;               // motor degrees, 0 = resting on bottom
 static const float ARM_MAX = 100000000;             // lift arm by hand and read the position
-static const int   DRIVER_MV = 12000;         // driver power (lower = slower arm)
+static const int   DRIVER_MV = 130000;         // driver power (lower = slower arm)
 
 float armmax = 4500;
 
@@ -114,7 +114,7 @@ void armdriver(bool up, bool down)
     int power = 0;
     if (up && !down) power = DRIVER_MV;
     else if (down && !up) {
-        power = -5000;
+        power = -13000;
     }
 
     //if (power > 0 && pos >= ARM_MAX) power = 0;
